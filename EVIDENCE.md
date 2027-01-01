@@ -49,3 +49,12 @@ Public integration check: created clearly fictional GitHub Issue #1 as demonstra
 Accessibility iteration: added a skip link, current-view navigation state, focus movement to view headings, clearer form announcements and table labels, visible keyboard focus, and larger mobile touch targets. Local verification passed 9/9 unit tests and 4/4 browser tests.
 
 Challenge source: https://www.geeksforgeeks.org/build-with-codex-access-code
+
+## Shared backend iteration
+
+Codex built and deployed a second, database-backed CivicFix app. Source and migration are in `shared-site/`; the public app is https://civicfix-shared-2027.noisystingray128.chatgpt.site/. This addressed the original prototype's main limitation: only GitHub account holders could publish to its shared board.
+
+- **Plan and build:** Added a Cloudflare D1 reports table, public report listing, ChatGPT sign-in for report creation, server-side field and category checks, contact-detail rejection, a three-report daily limit per account, and reviewer-only status changes.
+- **Test:** Local Vinext preview returned HTTP 201 for a signed-in fictional report and then listed it through the public API. A report containing a phone number returned a validation error. A nonreviewer status change returned an access error. The production build and targeted ESLint checks passed.
+- **Deploy:** The Sites deployment succeeded, and the public hosted API returned HTTP 200 on unauthenticated GET. Unauthenticated POST returned 401 and status PATCH returned 403. The hosted sign-in flow was reached but an authenticated hosted write has not been verified; the local preview uses a simulated sign-in.
+- **Limits:** This is a community prototype. It is not an emergency or municipal service. Reports are public; contact checks cannot guarantee privacy. A single reviewer can change status, and there is no moderation audit log. The site does not run an AI model for report classification; Codex was the AI used to develop and test it. No real user reports or government response are claimed.
