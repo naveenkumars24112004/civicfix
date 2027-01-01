@@ -1,0 +1,11 @@
+export const categories=['Streetlight','Waste','Road safety','Water leak','Accessibility','Other'];
+export const seed=[
+ {id:'CF-1024',title:'Streetlight out near library',category:'Streetlight',description:'The streetlight beside the public library entrance has been dark for three nights.',location:'Central Library',area:'Central',status:'Open',urgency:'Medium',created:'2026-12-28',votes:8},
+ {id:'CF-1025',title:'Overflowing bins at Market Square',category:'Waste',description:'Two bins near the east entrance are overflowing onto the pavement.',location:'Market Square',area:'Market',status:'In review',urgency:'Medium',created:'2026-12-29',votes:12},
+ {id:'CF-1026',title:'Curb ramp blocked by debris',category:'Accessibility',description:'The curb ramp outside the clinic is blocked by construction debris.',location:'Community Clinic',area:'Central',status:'Open',urgency:'High',created:'2026-12-30',votes:5}
+];
+export function cleanText(value){return String(value||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim().slice(0,500)}
+export function privacyWarnings(value){const s=String(value||'');const warnings=[];if(/\b[\w.+-]+@[\w.-]+\.[a-z]{2,}\b/i.test(s))warnings.push('email address');if(/(?:\+?\d[\d\s().-]{8,}\d)/.test(s))warnings.push('phone number');return warnings}
+export function suggestCategory(value){const s=String(value||'').toLowerCase();if(/light|lamp|dark/.test(s))return 'Streetlight';if(/trash|garbage|bin|waste|litter/.test(s))return 'Waste';if(/leak|pipe|water|flood/.test(s))return 'Water leak';if(/ramp|wheelchair|lift|access/.test(s))return 'Accessibility';if(/pothole|crossing|traffic|road|sidewalk/.test(s))return 'Road safety';return 'Other'}
+export function suggestUrgency(value){return /danger|injur|electri|blocked ramp|flood|unsafe crossing/i.test(value)?'High':'Medium'}
+export function duplicates(candidate,reports){const words=s=>new Set(String(s).toLowerCase().match(/[a-z]{4,}/g)||[]);const c=words(candidate.title+' '+candidate.location);return reports.map(r=>{const w=words(r.title+' '+r.location);let overlap=0;for(const x of c)if(w.has(x))overlap++;return {report:r,score:overlap/Math.max(1,Math.min(c.size,w.size))}}).filter(x=>x.score>=0.35).sort((a,b)=>b.score-a.score).slice(0,3)}
