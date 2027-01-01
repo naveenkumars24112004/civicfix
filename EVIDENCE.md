@@ -42,4 +42,6 @@ After review fixes, local `npm test` passed 7/7 tests and `npm run build` passed
 
 Next iteration: added a clipboard handoff from local drafts to the public GitHub issue form, a control to erase local drafts, trusted issue URLs built from issue numbers, and a full-list link when the embedded public board is capped. The public issue form was opened and its required fields verified in the browser without posting a fictional report.
 
+Browser verification: added Playwright tests for privacy warnings and local persistence, duplicate rechecks after edits, and public-board filtering. On 2027-01-01, `npm test` passed 9/9 and `npm run test:e2e` passed 3/3 locally. GitHub Actions now runs both suites on pushes and pull requests.
+
 Challenge source: https://www.geeksforgeeks.org/build-with-codex-access-code

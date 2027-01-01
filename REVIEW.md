@@ -6,7 +6,7 @@ Review date: 2027-01-01. Scope: CivicFix's report workflow, public board, privac
 
 - The first version displayed browser-local examples under community language. The interface now separates local drafts and public GitHub Issues.
 - The public board initially fetched a single page on every render. It now caches for two minutes, shares in-flight requests, times out slow requests, and reads up to three pages.
-- The report workflow needed validation of stored data and reset of duplicate confirmation after edits. These are covered by focused tests.
+- The report workflow needed validation of stored data and reset of duplicate confirmation after edits. These are covered by focused and browser tests.
 - The review desk now offers a two-step control to delete all browser-local drafts.
 - Deployment and checks now run in GitHub Actions; a scheduled smoke check tests the live page and JavaScript asset.
 
