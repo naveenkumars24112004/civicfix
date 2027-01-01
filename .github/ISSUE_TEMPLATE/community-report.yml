@@ -1,0 +1,29 @@
+name: Community issue report
+description: Share a local infrastructure issue on the public board
+title: "[Community report] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Reports are public. Do not include names, phone numbers, email addresses, or exact home addresses. This project is not monitored by emergency services or a government agency.
+  - type: input
+    id: location
+    attributes:
+      label: Public landmark or location
+      placeholder: Market Square east entrance
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options: [Streetlight, Waste, Road safety, Water leak, Accessibility, Other]
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the problem and its impact without personal details.
+    validations:
+      required: true

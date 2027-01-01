@@ -13,6 +13,8 @@ Verification on 2027-01-01: `npm test` passed 4/4 tests; `npm run build` complet
 
 Deployment on 2027-01-01: created the public GitHub repository, committed the prototype, added a GitHub Pages workflow, and verified a successful workflow run (`53133327263`) and HTTP 200 at the live URL. This covers the Deploy stage.
 
+Iteration: added a public GitHub Issues template for shared reports, clarified that browser reports are local drafts, and added an independent push/PR check workflow. This provides an actual public reporting route for users with GitHub accounts; it is not a general shared backend.
+
 ## Remaining before submission
 
 - Record actual verification output and any subsequent Codex tasks.
