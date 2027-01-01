@@ -11,11 +11,12 @@
 
 Verification on 2027-01-01: `npm test` passed 4/4 tests; `npm run build` completed successfully.
 
+Deployment on 2027-01-01: created the public GitHub repository, committed the prototype, added a GitHub Pages workflow, and verified a successful workflow run (`53133327263`) and HTTP 200 at the live URL. This covers the Deploy stage.
+
 ## Remaining before submission
 
 - Record actual verification output and any subsequent Codex tasks.
 - Add accessibility and live browser review evidence.
-- Publish to the user's public GitHub repository and deploy or package a runnable release.
 - Complete later lifecycle stages, including monitoring and automation, with real evidence. Do not mark unperformed stages complete.
 
 Challenge source: https://www.geeksforgeeks.org/build-with-codex-access-code
