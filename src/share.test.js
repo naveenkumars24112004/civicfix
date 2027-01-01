@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {formatReportForSharing} from './share.js';
+test('formats draft details for manual public review',()=>{const text=formatReportForSharing({title:'Broken lamp',location:'Library',area:'Central',category:'Streetlight',urgency:'Medium',description:'Lamp is dark'});assert.match(text,/Location: Library/);assert.match(text,/Lamp is dark/)})

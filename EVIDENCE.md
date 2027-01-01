@@ -40,4 +40,6 @@ Engineering review: documented concrete findings, fixes, and remaining product l
 
 After review fixes, local `npm test` passed 7/7 tests and `npm run build` passed. Stored report validation and duplicate confirmation reset were independently committed before the public-board reliability update.
 
+Next iteration: added a clipboard handoff from local drafts to the public GitHub issue form, a control to erase local drafts, trusted issue URLs built from issue numbers, and a full-list link when the embedded public board is capped. The public issue form was opened and its required fields verified in the browser without posting a fictional report.
+
 Challenge source: https://www.geeksforgeeks.org/build-with-codex-access-code

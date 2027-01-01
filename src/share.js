@@ -1,0 +1,1 @@
+export function formatReportForSharing(report){return `${report.title}\n\nLocation: ${report.location}\nArea: ${report.area}\nCategory: ${report.category}\nUrgency: ${report.urgency}\n\n${report.description}`}
