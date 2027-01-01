@@ -44,4 +44,6 @@ Next iteration: added a clipboard handoff from local drafts to the public GitHub
 
 Browser verification: added Playwright tests for privacy warnings and local persistence, duplicate rechecks after edits, and public-board filtering. On 2027-01-01, `npm test` passed 9/9 and `npm run test:e2e` passed 3/3 locally. GitHub Actions now runs both suites on pushes and pull requests.
 
+Public integration check: created clearly fictional GitHub Issue #1 as demonstration data, then refreshed the live site and observed it on the public board with the correct issue link and open status. The `Check CivicFix` workflow for commit `cc7f1cc` completed successfully, including the Playwright browser suite; Pages deployment also succeeded.
+
 Challenge source: https://www.geeksforgeeks.org/build-with-codex-access-code
