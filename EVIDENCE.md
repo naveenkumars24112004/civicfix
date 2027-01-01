@@ -62,3 +62,7 @@ Codex built and deployed a second, database-backed CivicFix app. Source and migr
 ## Public site redesign
 
 After user feedback that the GitHub Pages site looked too simple, Codex redesigned its landing page with a responsive map illustration, clearer report action, workspace overview, three-step guide, improved report cards, and prominent links to the shared app. It clarified that the embedded GitHub board contains examples from the original workflow. Local draft data and review controls retain their earlier behavior. Verification: 9 unit tests, 4 Playwright browser tests, and Vite production build passed; desktop and narrow viewport layouts were visually reviewed.
+
+## Shared board release checks
+
+GPT-6.3 Astra, effort unavailable. Build, test and review. Added cursor pagination and an atomic daily submission limit. In an isolated local database, 101 records returned in pages of 100 and 1. Six concurrent requests from one simulated account produced three HTTP 201 and three HTTP 429 responses. An attempted non-reviewer update returned 403. Earlier hosted testing verified the approval sequence with one reviewer account and removed three fictional records. Independent hosted reporter verification remains outstanding.
