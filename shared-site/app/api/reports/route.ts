@@ -23,6 +23,7 @@ export async function POST(request: Request) {
   if (!request.headers.get("content-type")?.startsWith("application/json")) return Response.json({ error: "JSON required" }, { status: 415 });
   let payload: Record<string, unknown>;
   try { payload = await request.json(); } catch { return Response.json({ error: "Invalid JSON" }, { status: 400 }); }
+  if (!payload || typeof payload !== "object" || Array.isArray(payload)) return Response.json({ error: "Expected a JSON object" }, { status: 400 });
   const title = clean(payload.title, 90), description = clean(payload.description, 500), location = clean(payload.location, 100), area = clean(payload.area, 60), category = clean(payload.category, 30);
   if (title.length < 8 || description.length < 15 || location.length < 3 || area.length < 2 || !categories.includes(category)) return Response.json({ error: "Complete every field with a valid category" }, { status: 400 });
   if (contact.test(`${title} ${description} ${location} ${area}`)) return Response.json({ error: "Remove contact details before publishing" }, { status: 400 });
@@ -35,3 +36,4 @@ export async function POST(request: Request) {
     return Response.json({ id: row.id }, { status: 201 });
   } catch { return Response.json({ error: "Unable to save report" }, { status: 503 }); }
 }
+

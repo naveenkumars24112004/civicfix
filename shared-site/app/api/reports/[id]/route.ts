@@ -19,7 +19,8 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
   if (!Number.isSafeInteger(id) || id < 1) return Response.json({ error: "Invalid report ID" }, { status: 400 });
   let body: { status?: unknown };
   try { body = await request.json(); } catch { return Response.json({ error: "Invalid JSON" }, { status: 400 }); }
-  if (!["Open", "In review", "Resolved"].includes(String(body.status))) {
+  if (!body || typeof body !== "object" || Array.isArray(body)) return Response.json({ error: "Expected a JSON object" }, { status: 400 });
+  if (!["Open", "In review", "Resolved"].includes(typeof body.status === "string" ? body.status : "")) {
     return Response.json({ error: "Invalid report status" }, { status: 400 });
   }
   try {
@@ -28,3 +29,4 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
     return Response.json({ id: row.id, status: body.status });
   } catch { return Response.json({ error: "Unable to update report" }, { status: 503 }); }
 }
+
