@@ -46,4 +46,6 @@ Browser verification: added Playwright tests for privacy warnings and local pers
 
 Public integration check: created clearly fictional GitHub Issue #1 as demonstration data, then refreshed the live site and observed it on the public board with the correct issue link and open status. The `Check CivicFix` workflow for commit `cc7f1cc` completed successfully, including the Playwright browser suite; Pages deployment also succeeded.
 
+Accessibility iteration: added a skip link, current-view navigation state, focus movement to view headings, clearer form announcements and table labels, visible keyboard focus, and larger mobile touch targets. Local verification passed 9/9 unit tests and 4/4 browser tests.
+
 Challenge source: https://www.geeksforgeeks.org/build-with-codex-access-code
