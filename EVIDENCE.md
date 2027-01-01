@@ -34,4 +34,6 @@ Iteration: added a public GitHub Issues template for shared reports, clarified t
 - Public reports require a GitHub account and are stored as GitHub Issues. The app's drafts and review desk remain browser-local. No AI model runs inside the end-user app; Codex was the AI used to build it. No map, municipal integration, real-time synchronization, or government response is claimed.
 - This pack records meaningful verifiable work. It is not a raw chat export and cannot truthfully include unavailable token counts or hidden reasoning-effort settings.
 
+Subsequent iteration: added a live public board that reads community reports from the GitHub Issues API, filters unrelated issues and pull requests, and gives a fallback link if the API is unavailable. Added a focused parser test. Local checks passed 5/5 tests and the production build.
+
 Challenge source: https://www.geeksforgeeks.org/build-with-codex-access-code

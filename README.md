@@ -4,7 +4,7 @@ Live demo: https://naveenkumars24112004.github.io/civicfix/
 
 Public repository: https://github.com/naveenkumars24112004/civicfix
 
-CivicFix is a prototype for reporting and tracking local infrastructure problems. Residents can draft an issue, see likely duplicates, search and support local drafts, and review or export them. Data stays in the current browser. A public GitHub Issues board allows signed-in GitHub users to share reports with the community. There is no official authority connection.
+CivicFix is a prototype for reporting and tracking local infrastructure problems. Residents can draft an issue, see likely duplicates, search and support local drafts, and review or export them. Drafts stay in the current browser. A live board reads public GitHub Issues; signed-in GitHub users can share reports with the community. There is no official authority connection.
 
 ## Run
 

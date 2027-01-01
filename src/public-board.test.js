@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {parsePublicIssues} from './public-board.js';
+test('shows only community issues, never pull requests',()=>{const result=parsePublicIssues([{number:1,title:'[Community report] Broken crossing',state:'open',html_url:'https://example.com/1'},{number:2,title:'[Community report] PR',pull_request:{},state:'open'},{number:3,title:'Build change',state:'closed'}]);assert.equal(result.length,1);assert.equal(result[0].title,'Broken crossing')});
