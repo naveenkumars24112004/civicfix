@@ -1,0 +1,21 @@
+name: Check live site
+on:
+  schedule:
+    - cron: '15 6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check homepage and built assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          url='https://naveenkumars24112004.github.io/civicfix/'
+          html=$(curl --fail --silent --show-error --retry 3 "$url")
+          grep -q 'CivicFix' <<< "$html"
+          asset=$(grep -oE '/civicfix/assets/[^" ]+\.js' <<< "$html" | head -n 1)
+          test -n "$asset"
+          curl --fail --silent --show-error --retry 3 --output /dev/null "https://naveenkumars24112004.github.io${asset}"

@@ -36,4 +36,8 @@ Iteration: added a public GitHub Issues template for shared reports, clarified t
 
 Subsequent iteration: added a live public board that reads community reports from the GitHub Issues API, filters unrelated issues and pull requests, and gives a fallback link if the API is unavailable. Added a focused parser test. Local checks passed 5/5 tests and the production build.
 
+Engineering review: documented concrete findings, fixes, and remaining product limits in `REVIEW.md`. The scheduled `Check live site` workflow adds automated availability checks. These changes were made after a read-only audit of the code and challenge artifacts.
+
+After review fixes, local `npm test` passed 7/7 tests and `npm run build` passed. Stored report validation and duplicate confirmation reset were independently committed before the public-board reliability update.
+
 Challenge source: https://www.geeksforgeeks.org/build-with-codex-access-code
