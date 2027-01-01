@@ -5,6 +5,8 @@ Repository: https://github.com/naveenkumars24112004/civicfix
 Live site: https://naveenkumars24112004.github.io/civicfix/  
 Working period documented here: 2027-01-01. Exact per-message timestamps, token counts, and reasoning effort were not exposed to the project workspace, so they are not invented.
 
+Workshop attendance date: 2026-12-26, supplied directly by the participant. The one-month submission date is 2027-01-26 under the challenge's stated timeline.
+
 ## Verified work
 
 | Lifecycle stage | Codex work | Model and effort | Evidence |
