@@ -1,0 +1,37 @@
+name: Shared app checks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "shared-site/**"
+      - ".github/workflows/shared-check.yml"
+  pull_request:
+    paths:
+      - "shared-site/**"
+      - ".github/workflows/shared-check.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  shared-site:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: shared-site
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: shared-site/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Lint shared app
+        run: npm run lint
+      - name: Build shared app
+        run: npm run build
