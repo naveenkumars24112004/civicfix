@@ -66,3 +66,14 @@ After user feedback that the GitHub Pages site looked too simple, Codex redesign
 ## Shared board release checks
 
 GPT-6.3 Astra, effort unavailable. Build, test and review. Added cursor pagination and an atomic daily submission limit. In an isolated local database, 101 records returned in pages of 100 and 1. Six concurrent requests from one simulated account produced three HTTP 201 and three HTTP 429 responses. An attempted non-reviewer update returned 403. Earlier hosted testing verified the approval sequence with one reviewer account and removed three fictional records. Independent hosted reporter verification remains outstanding.
+
+
+## 2027-01-02 verification iteration
+
+High-priority improvement: added `.github/workflows/shared-check.yml` so changes under `shared-site/` are automatically checked with Node.js 22, `npm ci`, `npm run lint`, and `npm run build`. This closes the previous gap where repository CI covered the browser-local demo but not the shared database-backed app source.
+
+Verified connected evidence:
+
+- Commit `1969d33f8fef2acde67f0d73451869ee183c4f7e` triggered the existing `Check CivicFix` workflow (run `53302302430`) and the new `Shared app checks` workflow (run `53302302457`); both completed successfully. The Pages deploy run `53302302387` also completed successfully.
+- On 2027-01-02, the hosted shared API `GET /api/reports` returned HTTP 200 with `{"reports":[],"next":null}`. This confirms the public read endpoint is reachable at the time of checking; it does not prove authenticated submission or municipal response.
+- The shared Sites project remains a separate hosted source checkout. The new workflow verifies the mirrored repository source, but it does not automatically publish that source to the Sites project. The live shared deployment was therefore not changed by this iteration.
